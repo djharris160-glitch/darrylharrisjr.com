@@ -1,0 +1,3 @@
+# DarrylHarrisJr.com — static site, no build step.
+[build]
+  publish = "site"

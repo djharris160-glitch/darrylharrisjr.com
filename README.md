@@ -1,0 +1,74 @@
+# DarrylHarrisJr.com
+
+Author site for Darryl (D.J.) Harris Jr. and *If I Didn’t Do It, Someone Else Would’ve, So Why Not Me?*
+
+- `site/` is the website Netlify publishes (see `netlify.toml`).
+- Every push to `main` redeploys DarrylHarrisJr.com automatically.
+
+## Launch checklist
+
+```
+DarrylHarrisJr.com — Launch checklist
+=====================================
+
+DEPLOY
+1. Unzip this file.
+2. Go to app.netlify.com/drop and drag the "darrylharrisjr-site" folder onto the page.
+3. In Netlify: Domain management > Add a domain > DarrylHarrisJr.com, then follow
+   Netlify's DNS steps at your domain registrar. HTTPS turns on automatically.
+
+PAGES
+/  ·  /book/  ·  /about/  ·  /free-chapter/  ·  /speaking/  ·  /merch/  ·  /contact/  ·  /shipping-returns/  ·  /privacy/
+Confirmation pages: /thanks/ (Chapter 1), /message-sent/ (contact + speaking),
+/order-confirmed/ (after a Stripe purchase)
+
+HOW PEOPLE BUY
+- Standard copies (Kindle, paperback, hardcover): Amazon. Kindle is live for pre-order:
+  https://www.amazon.com/dp/B0HQ2ZRJ72?th=1
+- Paperback: https://www.amazon.com/dp/B0HQ5HVRZX   Hardcover: https://www.amazon.com/dp/B0HQBMQFPV
+- When the Kindle edition releases, change its card from "Pre-order on Amazon" to "Buy on Amazon".
+- Signed copies (paperback $29.99, hardcover $39.99, + shipping): Stripe.
+
+STRIPE — SIGNED COPIES (LIVE)
+- book/index.html now uses your live Payment Links:
+    Signed paperback  https://buy.stripe.com/7sYbJ0h0p69I9HU6Twds400
+    Signed hardcover  https://buy.stripe.com/00w7sK8tTeGe5rEelYds401
+- In each Payment Link, confirm: $7.99 flat shipping, US shipping addresses,
+  the "Who should I sign it to?" field, automatic sales tax, and
+  After payment > redirect to https://darrylharrisjr.com/order-confirmed/
+- Shipping & returns policy lives at /shipping-returns/ (linked from the
+  signed-copy section and every page footer).
+
+MERCH (Ninja POD + Shopify — D.J. Harris Shop)
+- /merch/ shows 8 items, each with a "Shop now" button linked to its Shopify product page:
+  Tee, Women's Fitted Tee, Youth Tee, Hoodie, Crewneck Sweatshirt, Performance Polo, Trucker Hat, Backpack.
+- Product photos load straight from Shopify's image CDN. If you change a product's main
+  photo in Shopify, send Claude the new image (or ask Claude to re-pull it) to update the site.
+- IMPORTANT: the Shopify store is still password-protected ("Opening soon"). Visitors who
+  click "Shop now" will hit that page until you remove the password in Shopify
+  (Online Store > Preferences > Password protection), which requires an active Shopify plan.
+- If you connect a custom domain to Shopify later (e.g. shop.darrylharrisjr.com),
+  the myshopify.com links keep working, but send Claude the new domain to update them.
+- To add items: send the product name and Shopify link; Claude can pull the photo from Shopify.
+- "Notify me" signups go to Netlify Forms > merch-waitlist.
+
+FORMS (Netlify Forms)
+- In the site's Forms settings, enable form detection, then drag the folder in again.
+- Four forms will appear: "chapter-1", "speaking", "contact", and "merch-waitlist".
+- Add an email notification for each one, sent to djharris@darrylharrisjr.com.
+- Add your Chapter 1 PDF to the site folder named exactly: chapter-1.pdf
+
+EMAIL ADDRESSES USED ON THE SITE
+- djharris@darrylharrisjr.com   general contact, privacy page, form notifications
+- order@darrylharrisjr.com      signed copies, bulk orders, shipping & returns, order confirmation
+- speaking@darrylharrisjr.com   Speaking page + Contact page (create this alias if it doesn't exist yet)
+
+HARVARD CREDENTIAL
+- About page shows the Harvard DCE certificate: Negotiation Skills: Strategies for Increased
+  Effectiveness (Nov 2021, Credential ID 21BM-5XOA-DFRL) with a "Verify credential" link to
+  https://cecredential-validation.tlt.harvard.edu/
+
+FIND & REPLACE BEFORE LAUNCH
+privacy/index.html
+  [DATE]                             -> launch date
+```
