@@ -39,8 +39,9 @@ STRIPE — SIGNED COPIES (LIVE)
   signed-copy section and every page footer).
 
 MERCH (Ninja POD + Shopify — D.J. Harris Shop)
-- /merch/ shows 8 items, each with a "Shop now" button linked to its Shopify product page:
-  Tee, Women's Fitted Tee, Youth Tee, Hoodie, Crewneck Sweatshirt, Performance Polo, Trucker Hat, Backpack.
+- /merch/ shows 10 items, each with a "Shop now" button linked to its Shopify product page
+  (djharris.myshopify.com): Tee, Women's Fitted Tee, Youth Tee, Hoodie, Crewneck Sweatshirt,
+  Performance Polo, Women's Pants, Youth Pants, Trucker Hat, Backpack.
 - Product photos load straight from Shopify's image CDN. If you change a product's main
   photo in Shopify, send Claude the new image (or ask Claude to re-pull it) to update the site.
 - IMPORTANT: the Shopify store is still password-protected ("Opening soon"). Visitors who
