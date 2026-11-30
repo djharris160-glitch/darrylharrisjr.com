@@ -12,10 +12,9 @@ DarrylHarrisJr.com — Launch checklist
 =====================================
 
 DEPLOY
-1. Unzip this file.
-2. Go to app.netlify.com/drop and drag the "darrylharrisjr-site" folder onto the page.
-3. In Netlify: Domain management > Add a domain > DarrylHarrisJr.com, then follow
-   Netlify's DNS steps at your domain registrar. HTTPS turns on automatically.
+- Connected to GitHub: every push to the main branch of djharris160-glitch/darrylharrisjr.com
+  redeploys DarrylHarrisJr.com automatically (Netlify project: darrylharrisjr).
+- Netlify publishes the site/ folder (set in netlify.toml). No build step.
 
 PAGES
 /  ·  /book/  ·  /about/  ·  /free-chapter/  ·  /speaking/  ·  /merch/  ·  /contact/  ·  /shipping-returns/  ·  /privacy/
@@ -52,11 +51,10 @@ MERCH (Ninja POD + Shopify — D.J. Harris Shop)
 - To add items: send the product name and Shopify link; Claude can pull the photo from Shopify.
 - "Notify me" signups go to Netlify Forms > merch-waitlist.
 
-FORMS (Netlify Forms)
-- In the site's Forms settings, enable form detection, then drag the folder in again.
-- Four forms will appear: "chapter-1", "speaking", "contact", and "merch-waitlist".
-- Add an email notification for each one, sent to djharris@darrylharrisjr.com.
-- Add your Chapter 1 PDF to the site folder named exactly: chapter-1.pdf
+FORMS (Netlify Forms) — ON
+- Form handling is enabled and four forms are detected: chapter-1, speaking, contact, merch-waitlist.
+- Add an email notification for each one (Forms > form > Notifications), sent to djharris@darrylharrisjr.com.
+- Add your Chapter 1 PDF to the site/ folder named exactly: chapter-1.pdf
 
 EMAIL ADDRESSES USED ON THE SITE
 - djharris@darrylharrisjr.com   general contact, privacy page, form notifications
