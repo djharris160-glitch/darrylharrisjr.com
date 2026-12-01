@@ -55,7 +55,7 @@ MERCH (Ninja POD + Shopify — D.J. Harris Shop)
 FORMS (Netlify Forms) — ON
 - Form handling is enabled and four forms are detected: chapter-1, speaking, contact, merch-waitlist.
 - Add an email notification for each one (Forms > form > Notifications), sent to djharris@darrylharrisjr.com.
-- site/chapter-1.pdf is the free Chapter 1 download (linked from /thanks/). Replace it to update the sample.
+- site/chapter-1.pdf is the free sample (cover + Introduction + Chapter 1: The Job Hunt, taken from the final paperback file), linked from /thanks/.
 
 EMAIL ADDRESSES USED ON THE SITE
 - djharris@darrylharrisjr.com   general contact, privacy page, form notifications
