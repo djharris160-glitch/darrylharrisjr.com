@@ -1,3 +1,16 @@
 # DarrylHarrisJr.com — static site, no build step.
 [build]
   publish = "site"
+
+# Merch moved to its own store at WearWhyNotMe.com (Dec 2026).
+[[redirects]]
+  from = "/merch"
+  to = "https://www.wearwhynotme.com/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/merch/*"
+  to = "https://www.wearwhynotme.com/"
+  status = 301
+  force = true

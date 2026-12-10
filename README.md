@@ -17,7 +17,7 @@ DEPLOY
 - Netlify publishes the site/ folder (set in netlify.toml). No build step.
 
 PAGES
-/  ·  /book/  ·  /about/  ·  /free-chapter/  ·  /speaking/  ·  /merch/  ·  /contact/  ·  /shipping-returns/  ·  /privacy/
+/  ·  /book/  ·  /about/  ·  /free-chapter/  ·  /speaking/  ·  /contact/  ·  /shipping-returns/  ·  /privacy/
 Confirmation pages: /thanks/ (Chapter 1), /message-sent/ (contact + speaking),
 /order-confirmed/ (after a Stripe purchase)
 
@@ -39,7 +39,7 @@ STRIPE — SIGNED COPIES (LIVE)
   signed-copy section and every page footer).
 
 MERCH (Ninja POD + Shopify — D.J. Harris Shop)
-- /merch/ shows 13 items, each with a "Shop now" button linked to its Shopify product page
+- Merch lives at https://www.wearwhynotme.com (Shopify store "Why Not Me?"). Nav and footer link "Shop Why Not Me?" goes there, and /merch/ redirects there with a permanent 301 (netlify.toml).
   (djharris.myshopify.com): Tee, Women's Fitted Tee, Youth Tee, Hoodie, Youth Hoodie, Crewneck
   Sweatshirt, Performance Polo, Jogger, Women's Pants, Youth Pants, Trucker Hat, Backpack, Tote.
 - Product photos load straight from Shopify's image CDN. If you change a product's main
@@ -50,10 +50,9 @@ MERCH (Ninja POD + Shopify — D.J. Harris Shop)
 - If you connect a custom domain to Shopify later (e.g. shop.darrylharrisjr.com),
   the myshopify.com links keep working, but send Claude the new domain to update them.
 - To add items: send the product name and Shopify link; Claude can pull the photo from Shopify.
-- "Notify me" signups go to Netlify Forms > merch-waitlist.
 
 FORMS (Netlify Forms) — ON
-- Form handling is enabled and four forms are detected: chapter-1, speaking, contact, merch-waitlist.
+- Form handling is enabled and four forms are detected: chapter-1, speaking, contact, merch-waitlist (merch-waitlist is retired; store signups now go to Shopify customers).
 - Add an email notification for each one (Forms > form > Notifications), sent to djharris@darrylharrisjr.com.
 - site/chapter-1.pdf is the free sample (cover + Introduction + Chapter 1: The Job Hunt, taken from the final paperback file), linked from /thanks/.
 
