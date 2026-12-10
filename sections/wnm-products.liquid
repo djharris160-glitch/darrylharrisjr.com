@@ -61,7 +61,7 @@
                 <h3 class="wnm-card__title"><a href="{{ product.url }}">{{ product.title | escape }}</a></h3>
                 <p class="wnm-card__price">
                   {%- if product.price_varies -%}
-                    {{ 'products.product.price.from_price_html' | t: price: product.price_min | money | default: product.price_min | money }}
+                    {{ section.settings.from_label | default: 'From' | escape }} {{ product.price_min | money }}
                   {%- else -%}
                     {{ product.price | money }}
                   {%- endif -%}
@@ -246,6 +246,7 @@
     { "type": "range", "id": "products_per_page", "label": "Products per page", "min": 4, "max": 48, "step": 4, "default": 24 },
     { "type": "checkbox", "id": "show_description", "label": "Show short description (desktop)", "default": true },
     { "type": "text", "id": "button_label", "label": "Button label", "default": "Shop now" },
+    { "type": "text", "id": "from_label", "label": "Price prefix when prices vary", "default": "From" },
     { "type": "richtext", "id": "note", "label": "Note under the grid" },
     { "type": "text", "id": "empty_text", "label": "Empty collection message", "default": "New pieces are on the way. Check back soon." },
     { "type": "color", "id": "background_color", "label": "Background", "default": "#FFFFFF" },
