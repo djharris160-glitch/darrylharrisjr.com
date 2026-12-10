@@ -1,0 +1,14 @@
+{% doc %}
+  Renders the gold brush accent used under Why Not Me? section headings:
+  an uploaded brush-lettering image when one is set, otherwise a gold brush stroke.
+
+  @param {image} [image] - Optional brush lettering file (transparent PNG or SVG)
+
+  @example
+  {% render 'wnm-brush', image: section.settings.brush_image %}
+{% enddoc %}
+{%- if image != blank -%}
+  {{ image | image_url: width: 640 | image_tag: class: 'wnm-brush wnm-brush--image', alt: '', loading: 'lazy' }}
+{%- else -%}
+  <svg class="wnm-brush" viewBox="0 0 240 22" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M3 14.5c22-6.6 48-9.6 78-9.2 33 .4 58 4.6 88 4.2 23-.3 42-2.6 68-6.5" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><path d="M26 18.5c40-4.2 86-5.1 132-3.2 17 .7 33 .4 49-1.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" opacity=".75"/></svg>
+{%- endif -%}
