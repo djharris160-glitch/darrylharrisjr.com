@@ -1,0 +1,24 @@
+{
+  "sections": {
+    "main": {
+      "type": "wnm-products",
+      "settings": {
+        "use_collection_title": true,
+        "heading": "",
+        "link_label": "",
+        "menu": "wwnm-shop",
+        "products_per_page": 24,
+        "show_description": true,
+        "button_label": "Shop now",
+        "note": "<p>Every piece is printed to order. Most orders ship within 2–4 business days. <a href=\"/pages/shipping-returns\" title=\"Shipping & Returns\">Shipping & returns</a></p>",
+        "empty_text": "New pieces are on the way. Check back soon.",
+        "background_color": "#FFFFFF",
+        "button_background": "#DA9343",
+        "button_text": "#0B0B0B"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

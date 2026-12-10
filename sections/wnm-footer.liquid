@@ -1,0 +1,190 @@
+{% comment %}
+  Section contract.
+  Why Not Me? store footer: black "new drops" email signup band (Shopify
+  customer newsletter form), footer menus, social link, wordmark, a small
+  link to the author site, copyright and store policies.
+  @example
+  <!-- Rendered in sections/footer-group.json on every page -->
+{% endcomment %}
+<div class="wnm-footer" style="--wnm-btn-bg: {{ section.settings.button_background }}; --wnm-btn-text: {{ section.settings.button_text }};">
+  {%- if section.settings.show_signup -%}
+    <div class="wnm-footer__band-wrap">
+      <div class="wnm-footer__band">
+        <div class="wnm-footer__band-copy">
+          {%- if section.settings.signup_kicker != blank -%}
+            <p class="wnm-footer__kicker">{{ section.settings.signup_kicker | escape }}</p>
+          {%- endif -%}
+          {%- if section.settings.signup_heading != blank -%}
+            <h2 class="wnm-footer__band-title">{{ section.settings.signup_heading | escape }}</h2>
+          {%- endif -%}
+          {%- if section.settings.signup_text != blank -%}
+            <div class="wnm-footer__band-text">{{ section.settings.signup_text }}</div>
+          {%- endif -%}
+        </div>
+        {%- form 'customer', id: 'wnm-newsletter', class: 'wnm-footer__form' -%}
+          <input type="hidden" name="contact[tags]" value="newsletter">
+          {%- if form.posted_successfully? -%}
+            <p class="wnm-footer__status" role="status">{{ section.settings.success_text | escape }}</p>
+          {%- else -%}
+            {%- if form.errors -%}
+              <div class="wnm-footer__status" role="alert">{{ form.errors | default_errors }}</div>
+            {%- endif -%}
+            <label class="wnm-footer__label" for="wnm-newsletter-email">{{ section.settings.email_label | escape }}</label>
+            <input id="wnm-newsletter-email" class="wnm-footer__input" type="email" name="contact[email]" autocomplete="email" autocapitalize="off" spellcheck="false" required placeholder="{{ section.settings.email_placeholder | escape }}">
+            <button type="submit" class="wnm-footer__submit">{{ section.settings.button_label | escape }}</button>
+          {%- endif -%}
+        {%- endform -%}
+      </div>
+    </div>
+  {%- endif -%}
+
+  <footer class="wnm-footer__main">
+    <div class="wnm-footer__inner">
+      <nav class="wnm-footer__links" aria-label="{{ section.settings.footer_label | escape }}">
+        {%- for link in section.settings.menu_1.links -%}
+          <a href="{{ link.url }}">{{ link.title | escape }}</a>
+        {%- endfor -%}
+        {%- for link in section.settings.menu_2.links -%}
+          <a href="{{ link.url }}">{{ link.title | escape }}</a>
+        {%- endfor -%}
+        {%- if section.settings.instagram_url != blank -%}
+          <a href="{{ section.settings.instagram_url }}" rel="noopener" target="_blank">Instagram</a>
+        {%- endif -%}
+      </nav>
+      <div class="wnm-footer__bottom">
+        <span class="wnm-footer__wordmark">{{ section.settings.wordmark | default: shop.name | escape }}</span>
+        {%- if section.settings.about_label != blank and section.settings.about_link != blank -%}
+          <a class="wnm-footer__about" href="{{ section.settings.about_link }}">{{ section.settings.about_label | escape }}</a>
+        {%- endif -%}
+      </div>
+      <div class="wnm-footer__legal">
+        <span>&copy; {{ 'now' | date: '%Y' }} {{ section.settings.copyright | default: shop.name | escape }}</span>
+        {%- for policy in shop.policies -%}
+          {%- if policy != blank -%}
+            <a href="{{ policy.url }}">{{ policy.title | escape }}</a>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  </footer>
+</div>
+
+{% stylesheet %}
+  .wnm-footer { background: #fff; color: #1a1a1c; }
+  .wnm-footer__band-wrap { padding: 8px 16px 56px; }
+  .wnm-footer__band {
+    max-width: 1120px;
+    margin: 0 auto;
+    box-sizing: border-box;
+    padding: 32px 22px;
+    border-radius: 16px;
+    background: #0b0b0b;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 24px 40px;
+  }
+  .wnm-footer__band-copy { flex: 999 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+  .wnm-footer__kicker {
+    margin: 0;
+    font-family: var(--font-subheading--family), 'Arial Narrow', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #da9343;
+  }
+  .wnm-footer__band-title {
+    margin: 0;
+    font-family: var(--font-heading--family), Impact, 'Arial Narrow', sans-serif;
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0.005em;
+    color: #faf6f3;
+    font-size: clamp(1.8rem, 6vw, 2.7rem);
+    line-height: 1.05;
+  }
+  .wnm-footer__band-text { color: #beb7ab; font-size: 1.02rem; line-height: 1.7; }
+  .wnm-footer__band-text p { margin: 0; }
+  .wnm-footer__form { flex: 1 1 300px; display: flex; flex-direction: column; gap: 12px; margin: 0; }
+  .wnm-footer__label { font-size: 0.88rem; font-weight: 700; color: #e9e4da; }
+  .wnm-footer__input {
+    min-height: 52px;
+    padding: 0 16px;
+    border-radius: 6px;
+    border: 1px solid #4a4540;
+    background: #fff;
+    color: #1a1a1c;
+    font: inherit;
+    font-size: 1rem;
+    box-sizing: border-box;
+    width: 100%;
+  }
+  .wnm-footer__submit {
+    min-height: 54px;
+    border-radius: 6px;
+    border: 0;
+    background: var(--wnm-btn-bg, #da9343);
+    color: var(--wnm-btn-text, #0b0b0b);
+    font: inherit;
+    font-weight: 800;
+    font-size: 1rem;
+    cursor: pointer;
+  }
+  .wnm-footer__submit:hover { filter: brightness(0.94); }
+  .wnm-footer__status { margin: 0; color: #faf6f3; font-weight: 700; }
+  .wnm-footer__status ul { margin: 0; padding-left: 18px; }
+  .wnm-footer__main { border-top: 1px solid #ece7de; padding: 40px 20px 32px; }
+  .wnm-footer__inner { max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px; }
+  .wnm-footer__links { display: flex; flex-wrap: wrap; gap: 14px 24px; font-size: 0.98rem; font-weight: 700; }
+  .wnm-footer__links a { color: #0b0b0b; text-decoration: none; }
+  .wnm-footer__links a:hover { text-decoration: underline; }
+  .wnm-footer__bottom { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; }
+  .wnm-footer__wordmark {
+    font-family: var(--font-heading--family), Impact, sans-serif;
+    font-size: 1.35rem;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    color: #0b0b0b;
+  }
+  .wnm-footer__about { font-size: 0.85rem; font-weight: 600; color: #5c5c63; }
+  .wnm-footer__about:hover { color: #0b0b0b; }
+  .wnm-footer__legal { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 0.8rem; color: #6b6b72; }
+  .wnm-footer__legal a { color: #6b6b72; }
+  @media screen and (min-width: 750px) {
+    .wnm-footer__band-wrap { padding: 16px 28px 96px; }
+    .wnm-footer__band { padding: 52px 48px; }
+    .wnm-footer__main { padding: 48px 28px 40px; }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Why Not Me? footer",
+  "tag": "section",
+  "class": "wnm-footer-section",
+  "settings": [
+    { "type": "header", "content": "Email signup" },
+    { "type": "checkbox", "id": "show_signup", "label": "Show email signup", "default": true },
+    { "type": "text", "id": "signup_kicker", "label": "Small label", "default": "Be first" },
+    { "type": "text", "id": "signup_heading", "label": "Heading", "default": "Get notified about new drops." },
+    { "type": "richtext", "id": "signup_text", "label": "Text", "default": "<p>One email when new merch lands. No spam.</p>" },
+    { "type": "text", "id": "email_label", "label": "Email field label", "default": "Email address" },
+    { "type": "text", "id": "email_placeholder", "label": "Email placeholder", "default": "you@email.com" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Notify me" },
+    { "type": "text", "id": "success_text", "label": "Success message", "default": "You're on the list. Watch your inbox for the next drop." },
+    { "type": "header", "content": "Links" },
+    { "type": "text", "id": "footer_label", "label": "Footer navigation name", "default": "Footer" },
+    { "type": "link_list", "id": "menu_1", "label": "First menu" },
+    { "type": "link_list", "id": "menu_2", "label": "Second menu" },
+    { "type": "url", "id": "instagram_url", "label": "Instagram link" },
+    { "type": "text", "id": "wordmark", "label": "Wordmark", "default": "Why Not Me?" },
+    { "type": "text", "id": "about_label", "label": "About link label", "default": "About D.J. Harris & the Book" },
+    { "type": "url", "id": "about_link", "label": "About link" },
+    { "type": "text", "id": "copyright", "label": "Copyright name" },
+    { "type": "color", "id": "button_background", "label": "Button background", "default": "#DA9343" },
+    { "type": "color", "id": "button_text", "label": "Button text", "default": "#0B0B0B" }
+  ],
+  "presets": [{ "name": "Why Not Me? footer" }]
+}
+{% endschema %}

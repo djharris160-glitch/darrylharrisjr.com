@@ -1,0 +1,135 @@
+{% comment %}
+  Section contract.
+  Why Not Me? store hero: centered headline, intro copy, a primary Shop All
+  button and a row of category chips from a menu.
+  @example
+  <!-- Homepage hero on WearWhyNotMe.com -->
+{% endcomment %}
+{%- liquid
+  assign all_url = routes.all_products_collection_url
+  assign button_url = section.settings.button_link | default: all_url
+-%}
+<div class="wnm-hero" style="--wnm-hero-bg: {{ section.settings.background_color }}; --wnm-btn-bg: {{ section.settings.button_background }}; --wnm-btn-text: {{ section.settings.button_text }};">
+  <div class="wnm-hero__inner">
+    {%- if section.settings.heading != blank -%}
+      <h1 class="wnm-hero__title">{{ section.settings.heading | escape }}</h1>
+    {%- endif -%}
+    {%- if section.settings.text != blank -%}
+      <div class="wnm-hero__text">{{ section.settings.text }}</div>
+    {%- endif -%}
+    {%- if section.settings.button_label != blank -%}
+      <a class="wnm-hero__button" href="{{ button_url }}">{{ section.settings.button_label | escape }}</a>
+    {%- endif -%}
+    {%- if section.settings.menu != blank -%}
+      <nav class="wnm-hero__chips" aria-label="{{ section.settings.menu.title | escape }}">
+        {%- for link in section.settings.menu.links -%}
+          {%- unless link.url == button_url -%}
+            <a class="wnm-chip" href="{{ link.url }}">{{ link.title | escape }}</a>
+          {%- endunless -%}
+        {%- endfor -%}
+      </nav>
+    {%- endif -%}
+  </div>
+</div>
+
+{% stylesheet %}
+  .wnm-hero {
+    background: var(--wnm-hero-bg, #f6f3ee);
+    padding: 52px 20px 48px;
+  }
+  .wnm-hero__inner {
+    max-width: 820px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    text-align: center;
+  }
+  .wnm-hero__title {
+    margin: 0;
+    font-family: var(--font-heading--family), Impact, 'Arial Narrow', sans-serif;
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0.005em;
+    color: #0b0b0b;
+    font-size: clamp(2.6rem, 9vw, 4.25rem);
+    line-height: 1.02;
+    text-wrap: balance;
+  }
+  .wnm-hero__text {
+    max-width: 640px;
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: #36363c;
+  }
+  .wnm-hero__text p { margin: 0; }
+  .wnm-hero__text em {
+    font-family: var(--font-accent--family), 'Permanent Marker', cursive;
+    font-style: normal;
+    color: #9a5b12;
+  }
+  .wnm-hero__button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 54px;
+    min-width: 220px;
+    padding: 0 32px;
+    margin-top: 8px;
+    border-radius: 6px;
+    background: var(--wnm-btn-bg, #da9343);
+    color: var(--wnm-btn-text, #0b0b0b);
+    font-weight: 800;
+    font-size: 1.05rem;
+    text-decoration: none;
+    transition: filter 0.15s ease;
+  }
+  .wnm-hero__button:hover { filter: brightness(0.94); color: var(--wnm-btn-text, #0b0b0b); }
+  .wnm-hero__chips {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 4px;
+  }
+  .wnm-chip {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 18px;
+    border: 1px solid #0b0b0b;
+    border-radius: 999px;
+    background: #fff;
+    color: #0b0b0b;
+    font-weight: 700;
+    font-size: 0.95rem;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .wnm-chip:hover,
+  .wnm-chip[aria-current='page'] { background: #0b0b0b; color: #fff; }
+  @media screen and (min-width: 750px) {
+    .wnm-hero { padding: 88px 28px 80px; }
+    .wnm-hero__text { font-size: 1.15rem; line-height: 1.75; }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Why Not Me? hero",
+  "tag": "section",
+  "class": "wnm-hero-section",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Wear the question." },
+    { "type": "richtext", "id": "text", "label": "Text", "info": "Italic text is shown in the accent font.", "default": "<p>Gear built around one question: <em>so why not me?</em> Tees, hoodies, joggers, hats, and bags, with more on the way.</p>" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Shop All" },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    { "type": "link_list", "id": "menu", "label": "Category links", "info": "Shown as buttons under the main button." },
+    { "type": "color", "id": "background_color", "label": "Background", "default": "#F6F3EE" },
+    { "type": "color", "id": "button_background", "label": "Button background", "default": "#DA9343" },
+    { "type": "color", "id": "button_text", "label": "Button text", "default": "#0B0B0B" }
+  ],
+  "presets": [{ "name": "Why Not Me? hero" }]
+}
+{% endschema %}
