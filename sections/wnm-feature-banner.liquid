@@ -1,0 +1,124 @@
+{% comment %}
+  Section contract.
+  Why Not Me? feature banner: one photo beside a heading, short text and a
+  button, used for the Youth feature. It can be limited to one collection's
+  page, so the same banner can sit on the homepage and on that collection.
+  @example
+  <!-- Homepage Youth feature, and the top of the Youth collection page -->
+{% endcomment %}
+{%- liquid
+  assign show_banner = true
+  if section.settings.only_collection != blank
+    if collection == blank or collection.handle != section.settings.only_collection.handle
+      assign show_banner = false
+    endif
+  endif
+  assign banner_style = 'object-position: ' | append: section.settings.focus_x | append: '% ' | append: section.settings.focus_y | append: '%'
+  assign banner_alt = section.settings.image.alt | default: section.settings.heading
+-%}
+{%- if show_banner -%}
+  <div class="wnm-banner wnm-banner--image-{{ section.settings.image_side }}" style="--wnm-banner-bg: {{ section.settings.background_color }};">
+    <div class="wnm-banner__media">
+      {%- if section.settings.image != blank -%}
+        {{ section.settings.image | image_url: width: 1800 | image_tag: widths: '600, 900, 1200, 1500, 1800', sizes: '(min-width: 990px) 55vw, 100vw', loading: 'lazy', class: 'wnm-banner__img', style: banner_style, alt: banner_alt }}
+      {%- else -%}
+        {{ 'lifestyle-1' | placeholder_svg_tag: 'wnm-banner__img' }}
+      {%- endif -%}
+    </div>
+    <div class="wnm-banner__content">
+      {%- if section.settings.heading != blank -%}
+        <h2 class="wnm-banner__title">{{ section.settings.heading | escape }}</h2>
+      {%- endif -%}
+      {%- if section.settings.show_brush -%}
+        {% render 'wnm-brush' %}
+      {%- endif -%}
+      {%- if section.settings.text != blank -%}
+        <div class="wnm-banner__text">{{ section.settings.text }}</div>
+      {%- endif -%}
+      {%- if section.settings.button_label != blank and section.settings.button_link != blank -%}
+        <a class="wnm-banner__button" href="{{ section.settings.button_link }}">{{ section.settings.button_label | escape }}</a>
+      {%- endif -%}
+    </div>
+  </div>
+{%- elsif request.design_mode -%}
+  <div class="wnm-banner-note">{{ section.settings.heading | escape }}: shows only on the {{ section.settings.only_collection.title | escape }} collection page.</div>
+{%- endif -%}
+
+{% stylesheet %}
+  .wnm-banner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    background: var(--wnm-banner-bg, #f6f3ee);
+    color: #0b0b0b;
+  }
+  .wnm-banner__media { overflow: hidden; background: #e9e4da; }
+  .wnm-banner__img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+  .wnm-banner__content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 26px 20px 40px;
+  }
+  .wnm-banner__title {
+    margin: 0;
+    font-family: var(--font-heading--family), Impact, 'Arial Narrow', sans-serif;
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+    line-height: 1;
+    font-size: clamp(2rem, 9vw, 3.5rem);
+  }
+  .wnm-banner .wnm-brush { display: block; width: 8.5rem; height: 14px; color: #da9343; margin-top: -2px; }
+  .wnm-banner__text { max-width: 44ch; font-size: 1rem; line-height: 1.6; color: #36363c; }
+  .wnm-banner__text p { margin: 0; }
+  .wnm-banner__button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 52px;
+    padding: 0 28px;
+    margin-top: 6px;
+    border-radius: 6px;
+    background: #0b0b0b;
+    color: #faf6f3;
+    font-weight: 800;
+    font-size: 1rem;
+    text-decoration: none;
+  }
+  .wnm-banner__button:hover { background: #da9343; color: #0b0b0b; }
+  .wnm-banner__button:focus-visible { outline: 3px solid #da9343; outline-offset: 3px; }
+  .wnm-banner-note { padding: 16px 20px; text-align: center; color: #5c5c63; font-size: 0.9rem; }
+  @media screen and (min-width: 750px) {
+    .wnm-banner__content { padding: 40px 40px 56px; }
+  }
+  @media screen and (min-width: 990px) {
+    .wnm-banner { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: stretch; }
+    .wnm-banner--image-right .wnm-banner__media { order: 2; }
+    .wnm-banner__img { height: 100%; min-height: 520px; aspect-ratio: auto; }
+    .wnm-banner__content { justify-content: center; padding: 72px 64px; gap: 14px; }
+    .wnm-banner__text { font-size: 1.1rem; }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "WNM feature banner",
+  "tag": "section",
+  "class": "wnm-banner-section",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Photo" },
+    { "type": "range", "id": "focus_x", "label": "Photo focus, left to right", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 50 },
+    { "type": "range", "id": "focus_y", "label": "Photo focus, top to bottom", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 40 },
+    { "type": "select", "id": "image_side", "label": "Photo position on desktop", "options": [{ "value": "left", "label": "Left" }, { "value": "right", "label": "Right" }], "default": "left" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Teach them early." },
+    { "type": "checkbox", "id": "show_brush", "label": "Show gold brush accent", "default": true },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Youth tees, hoodies and pants for the next generation asking: why not me?</p>" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Shop Youth" },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    { "type": "collection", "id": "only_collection", "label": "Show only on this collection's page", "info": "Leave empty to show it wherever the section is added." },
+    { "type": "color", "id": "background_color", "label": "Background", "default": "#F6F3EE" }
+  ],
+  "presets": [{ "name": "WNM feature banner" }]
+}
+{% endschema %}
