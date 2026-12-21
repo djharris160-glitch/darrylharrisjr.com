@@ -1,0 +1,14 @@
+{
+  "site": "darrylharrisjr",
+  "host": "darrylharrisjr.com",
+  "robots": "User-agent: *\nAllow: /\nSitemap: https://darrylharrisjr.com/sitemap.xml\n",
+  "redirects": {
+    "/merch": "https://www.wearwhynotme.com/"
+  },
+  "rewrites": {},
+  "noIndexPaths": [
+    "/thanks",
+    "/message-sent",
+    "/order-confirmed"
+  ]
+}
